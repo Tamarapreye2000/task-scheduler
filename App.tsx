@@ -88,127 +88,143 @@ const App: React.FC = () => {
         <button 
           onClick={runScheduleAI}
           disabled={loading}
-          className={`flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all shadow-lg active:scale-95 ${loading ? 'bg-slate-300 cursor-not-allowed text-slate-500' : 'bg-indigo-600 hover:bg-indigo-700 text-white hover:shadow-indigo-200'}`}
+          className={`flex items-center gap-2 px-6 py-4 rounded-full font-bold transition-all shadow-xl active:scale-95 ${loading ? 'bg-slate-300 cursor-not-allowed text-slate-500' : 'bg-indigo-600 hover:bg-indigo-700 text-white hover:shadow-indigo-300/50'}`}
         >
           {loading ? (
             <div className="animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full" />
           ) : <SparklesIcon />}
-          {loading ? 'Thinking...' : 'Generate Smart Schedule'}
+          {loading ? 'Optimizing Schedule...' : 'Generate AI Schedule'}
         </button>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
         {/* Members Section */}
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 h-fit">
+        <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col h-full">
           <div className="flex items-center gap-2 mb-6">
             <UsersIcon />
-            <h2 className="text-xl font-bold">Team Members</h2>
+            <h2 className="text-xl font-bold text-slate-800">Team Members</h2>
           </div>
           
-          <div className="space-y-4 mb-6">
+          <div className="space-y-3 mb-8 flex-grow">
             {members.map(member => (
-              <div key={member.id} className="group flex justify-between items-center p-4 bg-slate-50 rounded-xl hover:bg-slate-100 transition-colors">
+              <div key={member.id} className="group flex justify-between items-center p-4 bg-slate-50/80 rounded-2xl hover:bg-slate-100 transition-colors border border-transparent hover:border-slate-200">
                 <div>
                   <h3 className="font-semibold text-slate-800">{member.name}</h3>
                   <div className="flex flex-wrap gap-1 mt-1">
                     {member.skills.map((s, i) => (
-                      <span key={i} className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded-md">{s}</span>
+                      <span key={i} className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded-lg">{s}</span>
                     ))}
                   </div>
                 </div>
-                <button onClick={() => handleRemoveMember(member.id)} className="text-slate-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onClick={() => handleRemoveMember(member.id)} className="text-slate-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all transform hover:scale-110">
                   <TrashIcon />
                 </button>
               </div>
             ))}
+            {members.length === 0 && (
+              <div className="py-12 text-center text-slate-400 border-2 border-dashed border-slate-100 rounded-2xl">
+                No team members added yet.
+              </div>
+            )}
           </div>
 
-          <div className="p-4 bg-indigo-50/50 rounded-xl border border-indigo-100">
-            <h3 className="text-sm font-semibold text-indigo-900 mb-3">Add New Member</h3>
+          <div className="p-6 bg-indigo-50 rounded-2xl border-2 border-indigo-200 shadow-sm">
+            <h3 className="text-sm font-bold text-indigo-900 mb-4 flex items-center gap-2">
+              <PlusIcon /> Add New Member
+            </h3>
             <div className="grid grid-cols-1 gap-3">
               <input 
                 value={newMemberName}
                 onChange={(e) => setNewMemberName(e.target.value)}
-                placeholder="Name (e.g. Charlie Brown)" 
-                className="w-full px-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Full Name" 
+                className="w-full px-4 py-2.5 rounded-xl border-2 border-indigo-100 focus:border-indigo-500 focus:outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors"
               />
               <input 
                 value={newMemberSkills}
                 onChange={(e) => setNewMemberSkills(e.target.value)}
-                placeholder="Skills (comma separated, e.g. QA, Writing)" 
-                className="w-full px-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Skills (e.g. Design, Python)" 
+                className="w-full px-4 py-2.5 rounded-xl border-2 border-indigo-100 focus:border-indigo-500 focus:outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors"
               />
               <button 
                 onClick={handleAddMember}
-                className="w-full flex justify-center items-center gap-2 bg-white text-indigo-600 border border-indigo-600 font-semibold py-2 rounded-lg hover:bg-indigo-50 transition-colors"
+                className="w-full flex justify-center items-center gap-2 bg-indigo-600 text-white font-bold py-2.5 rounded-xl hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all active:scale-95"
               >
-                <PlusIcon /> Add Member
+                Add Member
               </button>
             </div>
           </div>
         </div>
 
         {/* Tasks Section */}
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 h-fit">
+        <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col h-full">
           <div className="flex items-center gap-2 mb-6">
             <ClipboardIcon />
-            <h2 className="text-xl font-bold">Task Queue</h2>
+            <h2 className="text-xl font-bold text-slate-800">Task Queue</h2>
           </div>
 
-          <div className="space-y-4 mb-6">
+          <div className="space-y-3 mb-8 flex-grow">
             {tasks.map(task => (
-              <div key={task.id} className="group flex justify-between items-start p-4 bg-slate-50 rounded-xl hover:bg-slate-100 transition-colors">
+              <div key={task.id} className="group flex justify-between items-start p-4 bg-slate-50/80 rounded-2xl hover:bg-slate-100 transition-colors border border-transparent hover:border-slate-200">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
                     <h3 className="font-semibold text-slate-800">{task.title}</h3>
-                    <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full ${
+                    <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-lg ${
                       task.priority === 'High' ? 'bg-red-100 text-red-600' :
                       task.priority === 'Medium' ? 'bg-amber-100 text-amber-600' : 'bg-emerald-100 text-emerald-600'
                     }`}>
                       {task.priority}
                     </span>
                   </div>
-                  <p className="text-sm text-slate-500">{task.estimatedHours}h estimate</p>
+                  <p className="text-sm text-slate-500 font-medium">{task.estimatedHours}h estimate</p>
                 </div>
-                <button onClick={() => handleRemoveTask(task.id)} className="text-slate-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onClick={() => handleRemoveTask(task.id)} className="text-slate-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all transform hover:scale-110">
                   <TrashIcon />
                 </button>
               </div>
             ))}
+            {tasks.length === 0 && (
+              <div className="py-12 text-center text-slate-400 border-2 border-dashed border-slate-100 rounded-2xl">
+                No tasks in the queue.
+              </div>
+            )}
           </div>
 
-          <div className="p-4 bg-emerald-50/50 rounded-xl border border-emerald-100">
-            <h3 className="text-sm font-semibold text-emerald-900 mb-3">Add New Task</h3>
+          <div className="p-6 bg-emerald-50 rounded-2xl border-2 border-emerald-200 shadow-sm">
+            <h3 className="text-sm font-bold text-emerald-900 mb-4 flex items-center gap-2">
+              <PlusIcon /> Add New Task
+            </h3>
             <div className="grid grid-cols-1 gap-3">
               <input 
                 value={newTaskTitle}
                 onChange={(e) => setNewTaskTitle(e.target.value)}
-                placeholder="Task Title (e.g. Fix Login Bug)" 
-                className="w-full px-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                placeholder="What needs to be done?" 
+                className="w-full px-4 py-2.5 rounded-xl border-2 border-emerald-100 focus:border-emerald-500 focus:outline-none bg-white text-slate-800 placeholder:text-slate-400 transition-colors"
               />
-              <div className="flex gap-2">
+              <div className="flex gap-3">
                 <select 
                   value={newTaskPriority}
                   onChange={(e) => setNewTaskPriority(e.target.value as Priority)}
-                  className="flex-1 px-4 py-2 rounded-lg border border-slate-200 focus:outline-none"
+                  className="flex-1 px-4 py-2.5 rounded-xl border-2 border-emerald-100 focus:border-emerald-500 focus:outline-none bg-white font-medium text-slate-700"
                 >
-                  <option value="Low">Low</option>
-                  <option value="Medium">Medium</option>
-                  <option value="High">High</option>
+                  <option value="Low">Low Priority</option>
+                  <option value="Medium">Medium Priority</option>
+                  <option value="High">High Priority</option>
                 </select>
-                <input 
-                  type="number"
-                  value={newTaskHours}
-                  onChange={(e) => setNewTaskHours(Number(e.target.value))}
-                  placeholder="Hours" 
-                  className="w-24 px-4 py-2 rounded-lg border border-slate-200 focus:outline-none"
-                />
+                <div className="relative w-28">
+                  <input 
+                    type="number"
+                    value={newTaskHours}
+                    onChange={(e) => setNewTaskHours(Number(e.target.value))}
+                    className="w-full px-4 py-2.5 rounded-xl border-2 border-emerald-100 focus:border-emerald-500 focus:outline-none bg-white text-slate-800"
+                  />
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400 uppercase">Hrs</span>
+                </div>
               </div>
               <button 
                 onClick={handleAddTask}
-                className="w-full flex justify-center items-center gap-2 bg-white text-emerald-600 border border-emerald-600 font-semibold py-2 rounded-lg hover:bg-emerald-50 transition-colors"
+                className="w-full flex justify-center items-center gap-2 bg-emerald-600 text-white font-bold py-2.5 rounded-xl hover:bg-emerald-700 shadow-lg shadow-emerald-200 transition-all active:scale-95"
               >
-                <PlusIcon /> Add Task
+                Add Task
               </button>
             </div>
           </div>
@@ -216,50 +232,74 @@ const App: React.FC = () => {
       </div>
 
       {error && (
-        <div className="mb-8 p-4 bg-red-50 text-red-600 border border-red-200 rounded-xl text-center font-medium">
+        <div className="mb-8 p-4 bg-red-50 text-red-600 border-2 border-red-100 rounded-2xl text-center font-bold animate-pulse">
           {error}
         </div>
       )}
 
       {/* Results Section */}
       {schedule && (
-        <div className="bg-indigo-900 text-white p-8 rounded-3xl shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-500 mb-12">
-          <div className="flex items-center gap-3 mb-6">
-            <SparklesIcon />
-            <h2 className="text-2xl font-bold">Generated AI Schedule</h2>
+        <div className="bg-indigo-900 text-white p-8 rounded-[2.5rem] shadow-2xl animate-in fade-in slide-in-from-bottom-6 duration-700 mb-12">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="p-3 bg-white/20 rounded-2xl backdrop-blur-md">
+              <SparklesIcon />
+            </div>
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight">AI Optimization Results</h2>
+              <p className="text-indigo-200/70 text-sm">Powered by Gemini-3-Flash</p>
+            </div>
           </div>
           
-          <div className="mb-8 p-4 bg-indigo-800/50 rounded-2xl border border-indigo-700 italic text-indigo-100">
-            "{schedule.summary}"
+          <div className="mb-10 p-6 bg-white/10 rounded-[1.5rem] border border-white/10 backdrop-blur-sm relative overflow-hidden group">
+            <div className="absolute top-0 left-0 w-1 h-full bg-indigo-400"></div>
+            <p className="italic text-indigo-50 text-lg leading-relaxed font-medium">
+              "{schedule.summary}"
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {members.map(member => {
               const memberAssignments = schedule.assignments.filter(a => a.memberId === member.id);
               return (
-                <div key={member.id} className="bg-white/10 p-5 rounded-2xl border border-white/10 backdrop-blur-sm">
-                  <h3 className="text-xl font-bold mb-4 flex items-center gap-2 border-b border-white/10 pb-2">
-                    <span className="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-sm">{member.name[0]}</span>
-                    {member.name}
+                <div key={member.id} className="bg-white/5 p-6 rounded-[2rem] border border-white/10 flex flex-col hover:bg-white/[0.08] transition-all">
+                  <h3 className="text-xl font-bold mb-6 flex items-center gap-3 border-b border-white/5 pb-4">
+                    <span className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-lg font-black shadow-lg">
+                      {member.name[0]}
+                    </span>
+                    <div className="flex flex-col">
+                      <span className="text-white">{member.name}</span>
+                      <span className="text-[10px] text-indigo-300 uppercase font-bold tracking-widest">{memberAssignments.length} Tasks Assigned</span>
+                    </div>
                   </h3>
-                  <div className="space-y-4">
+                  <div className="space-y-5">
                     {memberAssignments.length > 0 ? (
                       memberAssignments.map((assignment, idx) => {
                         const task = tasks.find(t => t.id === assignment.taskId);
                         return (
-                          <div key={idx} className="bg-white p-4 rounded-xl text-slate-900 shadow-sm border-l-4 border-indigo-500">
-                            <h4 className="font-bold text-lg mb-1">{task?.title || 'Unknown Task'}</h4>
-                            <p className="text-xs text-slate-500 font-medium mb-2 uppercase tracking-wide">
-                              {task?.estimatedHours} hours • {task?.priority} Priority
-                            </p>
-                            <p className="text-sm text-slate-700 bg-slate-50 p-2 rounded-lg border border-slate-100">
-                              <span className="font-semibold text-indigo-600">AI Reasoning:</span> {assignment.reasoning}
-                            </p>
+                          <div key={idx} className="bg-white p-5 rounded-2xl text-slate-900 shadow-xl border-l-4 border-indigo-500 group/task hover:translate-y-[-2px] transition-all">
+                            <div className="flex justify-between items-start mb-2">
+                              <h4 className="font-bold text-lg leading-tight group-hover/task:text-indigo-600 transition-colors">{task?.title || 'Unknown Task'}</h4>
+                              <span className={`text-[9px] uppercase font-black px-2 py-0.5 rounded-md ${
+                                task?.priority === 'High' ? 'bg-red-50 text-red-600' : 'bg-indigo-50 text-indigo-600'
+                              }`}>
+                                {task?.priority}
+                              </span>
+                            </div>
+                            <div className="flex gap-2 text-[10px] font-bold text-slate-400 mb-3 uppercase tracking-tighter">
+                              <span>{task?.estimatedHours}h Duration</span>
+                              <span>•</span>
+                              <span>Reasoning Below</span>
+                            </div>
+                            <div className="text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 font-medium italic">
+                              {assignment.reasoning}
+                            </div>
                           </div>
                         );
                       })
                     ) : (
-                      <p className="text-indigo-300 text-sm italic">No tasks assigned to this member in this cycle.</p>
+                      <div className="flex flex-col items-center justify-center py-8 opacity-40">
+                        <p className="text-indigo-200 text-sm font-medium">Optimal load: No tasks</p>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -270,9 +310,12 @@ const App: React.FC = () => {
       )}
 
       {!schedule && !loading && members.length > 0 && tasks.length > 0 && (
-        <div className="flex flex-col items-center justify-center py-20 bg-slate-100 rounded-3xl border-2 border-dashed border-slate-200 opacity-50">
-          <SparklesIcon />
-          <p className="mt-4 font-medium text-slate-600">Add your team and tasks, then click generate!</p>
+        <div className="flex flex-col items-center justify-center py-24 bg-white rounded-[2.5rem] border-4 border-dashed border-slate-100">
+          <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center text-slate-300 mb-6">
+            <SparklesIcon />
+          </div>
+          <p className="font-bold text-slate-400 text-lg">Ready for optimization</p>
+          <p className="text-slate-300 text-sm mt-1">Click the button in the header to distribute tasks.</p>
         </div>
       )}
     </div>
