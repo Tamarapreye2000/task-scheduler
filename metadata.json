@@ -1,0 +1,5 @@
+{
+  "name": "Copy of TeamSync: AI Task Scheduler",
+  "description": "An intelligent task scheduling application that uses Gemini AI to optimally distribute workloads among group members based on skills, priority, and availability.",
+  "requestFramePermissions": []
+}
